@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", sans-serif;
+  --color-surface: #15171c;
+  --color-primary:;
+  --color-secondary: #bdb1e0;
+  --color-text: #ded4fc;
+  --color-text-muted: #918e99;
+}
+
+body {
+  @apply bg-[#0e0f13] text-[#f0ebff];
+}
