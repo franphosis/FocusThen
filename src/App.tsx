@@ -3,18 +3,73 @@ import Hero from "./components/Hero";
 import Tasks from "./components/Tasks";
 import Settings from "./components/Settings/Settings";
 import Footer from "./components/Footer";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const App = () => {
-  const [focusDuration, setFocusDuration] = useState(0.05);
-  const [shortBreakDuration, setShortBreakDuration] = useState(0.05);
-  const [longBreakDuration, setLongBreakDuration] = useState(0.05);
-  const [deepWorkDuration, setDeepWorkDuration] = useState(50);
 
-  const [autoStartSessions, setAutoStartSessions] = useState(true);
-  const [autoStartBreaks, setAutoStartBreaks] = useState(true);
-  const [soundEnabled, setSoundEnabled] = useState(true);
-  const [notificationsEnabled, setNotificationsEnabled] = useState(false);
+  const [focusDuration, setFocusDuration] = useState(() => {
+    const savedSettings = localStorage.getItem("focusthen-settings")
+
+    return savedSettings ? JSON.parse(savedSettings).focusDuration : 25;
+  });
+  const [shortBreakDuration, setShortBreakDuration] = useState(() => {
+    const savedSettings = localStorage.getItem("focusthen-settings")
+
+    return savedSettings ? JSON.parse(savedSettings).shortBreakDuration : 5;
+  });
+  const [longBreakDuration, setLongBreakDuration] = useState(() => {
+    const savedSettings = localStorage.getItem("focusthen-settings")
+
+    return savedSettings ? JSON.parse(savedSettings).longBreakDuration : 15;
+  });
+  const [deepWorkDuration, setDeepWorkDuration] = useState(() => {
+    const savedSettings = localStorage.getItem("focusthen-settings")
+
+    return savedSettings ? JSON.parse(savedSettings).deepWorkDuration : 50;
+  });
+  
+  useEffect(() => {
+    const settingsValue = {
+      focusDuration,
+      shortBreakDuration,
+      longBreakDuration,
+      deepWorkDuration,
+    };
+    //localStorage.removeItem("focusthen-settings")
+    localStorage.setItem("focusthen-settings", JSON.stringify(settingsValue));
+  }, [focusDuration, shortBreakDuration, longBreakDuration, deepWorkDuration]);
+  
+
+  const [autoStartSessions, setAutoStartSessions] = useState(() => {
+    const savedPreferences = localStorage.getItem("focusthen-preferences");
+
+    return savedPreferences ? JSON.parse(savedPreferences).autoStartSessions : false
+  });
+  const [autoStartBreaks, setAutoStartBreaks] = useState(() => {
+    const savedPreferences = localStorage.getItem("focusthen-preferences");
+
+    return savedPreferences ? JSON.parse(savedPreferences).autoStartBreaks : false
+  });
+  const [soundEnabled, setSoundEnabled] = useState(() => {
+    const savedPreferences = localStorage.getItem("focusthen-preferences");
+
+    return savedPreferences ? JSON.parse(savedPreferences).soundEnabled : true
+  });
+  const [notificationsEnabled, setNotificationsEnabled] = useState(() => {
+    const savedPreferences = localStorage.getItem("focusthen-preferences");
+
+    return savedPreferences ? JSON.parse(savedPreferences).notificationsEnabled : false
+  });
+  useEffect(() => {
+    const preferences = {
+      autoStartSessions,
+      autoStartBreaks,
+      soundEnabled,
+      notificationsEnabled
+    }
+
+    localStorage.setItem("focusthen-preferences", JSON.stringify(preferences))
+  }, [autoStartSessions, autoStartBreaks, soundEnabled, notificationsEnabled])
 
   function notification(enabled: boolean) {
     if (!enabled) {

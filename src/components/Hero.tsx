@@ -66,7 +66,15 @@ export default function Hero({
     return String(value).padStart(2, "0");
   }
 
-  const [selectedMode, setSelectedMode] = useState("focus");
+  type Mode = "focus" | "shortBreak" | "longBreak" | "deepWork"
+  const [selectedMode, setSelectedMode] = useState(() => {
+    const savedSelectedMode = localStorage.getItem("focusthen-selectedmode");
+
+    return savedSelectedMode ? JSON.parse(savedSelectedMode) : "focus";
+  });
+  useEffect(() => {
+    localStorage.setItem("focusthen-selectedmode", JSON.stringify(selectedMode))
+  }, [selectedMode])
 
   function getDuration() {
     if (selectedMode === "focus") {
@@ -106,9 +114,24 @@ export default function Hero({
     if (timeLeft === 0) {
       setIsRunning(false)
       if (notificationsEnabled && Notification.permission === "granted") {
-        new Notification("FocusThen", {
-          body: "Focus session completed! Time for a break.",
-        });
+        if (selectedMode === "focus") {
+          new Notification("FocusThen", {
+            body: "Focus session completed! Time for a break.",
+          });
+        } else if (selectedMode === "shortBreak") {
+          new Notification("FocusThen", {
+            body: "Back to focus!",
+          });
+
+        } else if (selectedMode === "longBreak") {
+          new Notification("FocusThen", {
+            body: "Ready for another session!",
+          });
+        } else if (selectedMode === "deepWork") {
+          new Notification("FocusThen", {
+            body: "Deep Work completed!",
+          });
+        }
       }
 
       if (selectedMode === "focus") {
@@ -213,13 +236,13 @@ export default function Hero({
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 24 24"
-              stroke-width="1.5"
+              strokeWidth="1.5"
               stroke="currentColor"
               className="size-6"
             >
               <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
+                strokeLinecap="round"
+                strokeLinejoin="round"
                 d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"
               />
             </svg>
@@ -241,9 +264,9 @@ export default function Hero({
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
               className="lucide lucide-plus-icon lucide-plus size-5"
             >
               <path d="M5 12h14" />

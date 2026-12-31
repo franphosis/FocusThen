@@ -1,4 +1,5 @@
 import PreferenceSettings from "./PreferenceSettings";
+import { useEffect } from "react";
 
 type SettingsProps = {
   focusDuration: number;
@@ -79,7 +80,8 @@ export default function Settings({
             >
               <p className="mb-2 text-sm text-text-muted">{setting.name}</p>
 
-              <div className="flex items-center justify-between">
+              <div 
+              className="flex items-center justify-between">
                 <p className="text-lg text-text">
                   <b>{setting.time}</b>{" "}
                   <span className="text-sm text-text-muted">min</span>
